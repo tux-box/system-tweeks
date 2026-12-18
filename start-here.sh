@@ -1,0 +1,1 @@
+sudo dnf install -y git curl wget openssh-server
