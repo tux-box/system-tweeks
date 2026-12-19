@@ -79,14 +79,18 @@ fi
 # Verify effective SSH settings
 echo "Checking effective SSH authentication settings..."
 
-EFFECTIVE=$(sshd -T)
+EFFECTIVE=$(sshd -T 2>&1) || {
+    echo "ERROR: sshd -T failed:"
+    echo "$EFFECTIVE"
+    exit 1
+}
 
 check_setting() {
     local setting="$1"
     local expected="$2"
     local actual
 
-    actual=$(awk -v key="$setting" '$1 == key {print $2; exit}' <<< "$EFFECTIVE")
+    actual=$(awk -v key="$setting" 'tolower($1) == tolower(key) {print $2; exit}' <<< "$EFFECTIVE")
 
     if [[ "$actual" != "$expected" ]]; then
         echo "ERROR: $setting is '$actual', expected '$expected'."
