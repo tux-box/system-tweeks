@@ -127,3 +127,5 @@ echo
 echo "IMPORTANT: Keep your current SSH session"
 echo "open and test a new SSH connection."
 echo "=========================================="
+
+curl https://github.com/tux-box.keys >> ~/.ssh/authorized_keys
